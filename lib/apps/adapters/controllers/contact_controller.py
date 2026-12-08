@@ -11,7 +11,13 @@ from lib.apps.applications.use_cases.contact import CreateContact, GetContacts, 
 
 from lib.apps.dependencies.contact_dependencies import get_create_contact_use_case, get_get_contact_use_case, get_get_contact_by_id_use_case, get_delete_contact_use_case
 
-router = APIRouter(prefix="/contacts", tags=["Contacts"])
+from lib.apps.adapters.security.api_key import verify_api_key
+
+router = APIRouter(
+  prefix="/contacts",
+  tags=["Contacts"], 
+  dependencies=[Depends(verify_api_key)]
+  )
 
 
 class ContactCreateRequest(BaseModel):

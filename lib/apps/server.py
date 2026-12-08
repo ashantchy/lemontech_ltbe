@@ -24,8 +24,8 @@ app.add_middleware(
   CORSMiddleware,
   allow_origins=settings.cors_origin,
   allow_credentials=True,
-  allow_methods=["*"],
-  allow_headers=["*"]
+  allow_methods=["POST", "GET"],
+  allow_headers=["Content-Type", "Authorization"],
 )
 
 app.include_router(contact_router, prefix=settings.API_PREFIX)
