@@ -1,0 +1,53 @@
+python_ltbe/
+│
+├── lib/
+│   └── apps/
+│       │
+│       ├── domain/
+│       │   └── contacts/
+│       │       ├── entities/
+│       │       │   └── contact.py
+│       │       │
+│       │       ├── repositories/
+│       │       │   └── contact_repository.py
+│       │       │
+│       │       └── exceptions/
+│       │           └── contact_exceptions.py
+│       │
+│       ├── applications/
+│       │   └── contacts/
+│       │       ├── dto/
+│       │       │   └── contact_dto.py
+│       │       │
+│       │       └── use_cases/
+│       │           ├── create_contact.py
+│       │           ├── get_contacts.py
+│       │           ├── get_contact_by_id.py
+│       │           └── delete_contact.py
+│       │
+│       ├── adapters/
+│       │   ├── database/
+│       │   │   └── mongodb.py
+│       │   │
+│       │   ├── repositories/
+│       │   │   └── contact_repository_impl.py
+│       │   │
+│       │   └── controllers/
+│       │       └── contact_controller.py
+│       │
+│       ├── dependencies/
+│       │   └── contact_dependencies.py
+│       │
+│       ├── config/
+│       │   └── settings.py
+│       │
+│       └── main.py
+│
+├── tests/
+│   ├── unit/
+│   └── integration/
+│
+├── .env
+├── .env.example
+├── .gitignore
+└── requirements.txt
