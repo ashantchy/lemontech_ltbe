@@ -4,8 +4,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from lib.apps.adapters.database.mongodb import close_mongo, connect_mongo
-from lib.apps.adapters.controllers.contact_controller import router as contact_router
 from lib.apps.config.settings import settings
+
+# ADD ROUTERS
+from lib.apps.adapters.controllers.contact_controller import router as contact_router
+from lib.apps.adapters.controllers.blog_controller import router as blog_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -15,7 +18,7 @@ async def lifespan(app: FastAPI):
   
 app = FastAPI(
   title = settings.APP_NAME,
-  description="Contact management API build with FastAPI, MongoDB, and Clean Architecture.",
+  description="LemonTechNepal management API build with FastAPI, MongoDB, and Clean Architecture.",
   version="1.0.0",
   lifespan=lifespan
 )
@@ -28,7 +31,9 @@ app.add_middleware(
   allow_headers=["Content-Type", "Authorization"],
 )
 
+# IMPLEMENT ROUTERS
 app.include_router(contact_router, prefix=settings.API_PREFIX)
+app.include_router(blog_router, prefix=settings.API_PREFIX)
 
 @app.get("/health", tags=["Health"])
 async def health_check():
