@@ -1,7 +1,7 @@
 import click
 import uvicorn
 from dotenv import load_dotenv
-# from lib.apps.server import app
+from lib.apps.server import app
 
 
 load_dotenv()
