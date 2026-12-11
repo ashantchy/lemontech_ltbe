@@ -14,9 +14,8 @@ from lib.apps.dependencies.contact_dependencies import get_create_contact_use_ca
 from lib.apps.adapters.security.api_key import verify_api_key
 
 router = APIRouter(
-  prefix="/contacts",
-  tags=["Contacts"], 
-  dependencies=[Depends(verify_api_key)]
+  prefix="/contact",
+  tags=["Contacts"]
   )
 
 
@@ -72,6 +71,8 @@ async def create_contact(
   "",
   response_model=list[ContactResponse],
   summary="Get contact messages",
+  dependencies=[Depends(verify_api_key)]
+
 )
 async def get_contacts(
   limit: int = Query(default=100, ge=1, le=100),
@@ -84,6 +85,8 @@ async def get_contacts(
   "/{contact_id}",
   response_model=ContactResponse,
   summary="Get a contact by ID",
+  dependencies=[Depends(verify_api_key)]
+
 )
 async def get_contact_by_id(
   contact_id: str, 
@@ -101,7 +104,9 @@ async def get_contact_by_id(
 @router.delete(
   "/{contact_id}",
   status_code=status.HTTP_204_NO_CONTENT,
-  summary="Delete a contact"
+  summary="Delete a contact",
+  dependencies=[Depends(verify_api_key)]
+
 )
 async def delete_contact(
   contact_id: str,
