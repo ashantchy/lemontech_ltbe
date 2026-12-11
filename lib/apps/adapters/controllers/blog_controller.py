@@ -9,7 +9,7 @@ from lib.apps.dependencies.blog_dependencies import get_create_blog_use_case, ge
 from lib.apps.adapters.security.api_key import verify_api_key
 
 router = APIRouter(
-  prefix="/api/blogs",
+  prefix="/blogs",
   tags=["Blogs"]
 )
 
