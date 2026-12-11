@@ -19,7 +19,7 @@ class Settings:
   def cors_origin(self) -> list[str]:
     raw_origins = os.getenv(
       "CORS_ORIGINS",
-      "http://localhost:3000, http://127.0.0.1:3000",
+      "http://localhost:3000, http://127.0.0.1:3000, https://lemontechnepal.com, https://lemontechltbe.vercel.app",
     )
     return [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
   

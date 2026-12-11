@@ -24,11 +24,14 @@ app = FastAPI(
 )
 
 app.add_middleware(
-  CORSMiddleware,
-  allow_origins=settings.cors_origin,
-  allow_credentials=True,
-  allow_methods=["POST", "GET"],
-  allow_headers=["Content-Type", "Authorization"],
+    CORSMiddleware,
+    allow_origins=settings.cors_origin,
+    allow_origin_regex=None,  # set a regex here to allow Vercel preview URLs
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "Accept"],
+    expose_headers=[],        # response headers your frontend JS needs to read
+    max_age=600,              # seconds the browser caches the preflight
 )
 
 # IMPLEMENT ROUTERS
