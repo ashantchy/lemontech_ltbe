@@ -14,7 +14,7 @@ class Settings:
   API_PREFIX: str = os.getenv("API_PREFIX", "/api")
   
   API_SECRET_KEY = os.getenv("API_SECRET_KEY", "")
-  
+
   @property
   def cors_origin(self) -> list[str]:
     raw_origins = os.getenv(
