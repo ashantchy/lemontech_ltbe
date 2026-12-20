@@ -9,6 +9,7 @@ from lib.apps.config.settings import settings
 # ADD ROUTERS
 from lib.apps.adapters.controllers.contact_controller import router as contact_router
 from lib.apps.adapters.controllers.blog_controller import router as blog_router
+from lib.apps.adapters.controllers.auth_controller import router as auth_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -37,6 +38,7 @@ app.add_middleware(
 # IMPLEMENT ROUTERS
 app.include_router(contact_router, prefix=settings.API_PREFIX)
 app.include_router(blog_router, prefix=settings.API_PREFIX)
+app.include_router(auth_router, prefix=settings.API_PREFIX)
 
 @app.get("/health", tags=["Health"])
 async def health_check():

@@ -14,7 +14,15 @@ class Settings:
   API_PREFIX: str = os.getenv("API_PREFIX", "/api")
   
   API_SECRET_KEY = os.getenv("API_SECRET_KEY", "")
-
+  
+  # for jwt
+  ACCESS_TOKEN_EXPIRE_MINUTES = os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 15)
+  # ACCESS_TOKEN_EXPIRE_MINUTES = 15
+  JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+  JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+  REFRESH_TOKEN_EXPIRE_DAYS = os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", 7)
+  COOKIE_SECURE : bool = True
+  
   @property
   def cors_origin(self) -> list[str]:
     raw_origins = os.getenv(
