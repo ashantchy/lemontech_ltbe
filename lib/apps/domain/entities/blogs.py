@@ -18,5 +18,8 @@ class Blog:
   tags: list[str]
   content: list[str]
   featured: Optional[bool] = False
+  image_url: str | None = None
+  id: Optional[str] = None
+
   
   

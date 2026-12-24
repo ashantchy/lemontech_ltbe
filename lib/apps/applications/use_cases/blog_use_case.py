@@ -23,7 +23,8 @@ class CreateBlog:
       ),
       featured=data.featured,
       tags=data.tags,
-      content=data.content
+      content=data.content,
+      image_url=str(data.image_url) if data.image_url is not None else None,
     )
     return await self._repository.create(blog)
   
@@ -75,7 +76,8 @@ class UpdateBlog:
       ),
       featured = data.featured,
       tags = data.tags,
-      content = data.content
+      content = data.content,
+      image_url=str(data.image_url) if data.image_url is not None else None
     )
     
     return await self._repository.update(slug, blog)

@@ -12,6 +12,7 @@ class BlogRepositoryImpl(BlogRepository):
   @staticmethod
   def _to_entity(data: dict) -> Blog:
     return Blog(
+      id=str(data["_id"]) if data.get("_id") is not None else None,
       slug = data["slug"],
       title=data["title"],
       excerpt=data["excerpt"],
@@ -20,6 +21,7 @@ class BlogRepositoryImpl(BlogRepository):
       date=data["date"],
       author=BlogAuthor(**data["author"]),
       featured=data.get("featured", False),
+      image_url=data.get("imageUrl"),
       tags=data.get("tags", []),
       content=data.get("content", [])
     )
@@ -38,6 +40,7 @@ class BlogRepositoryImpl(BlogRepository):
         "role": blog.author.role
       },
       "featured": blog.featured,
+      "imageUrl": blog.image_url,
       "tags": blog.tags,
       "content": blog.content
     }
@@ -46,10 +49,11 @@ class BlogRepositoryImpl(BlogRepository):
     document = self._to_document(blog)
     
     try:
-      await self.collection.insert_one(document)
+      result = await self.collection.insert_one(document)
     except DuplicateKeyError:
       raise ValueError("A blog with this slug already exists")
     
+    blog.id = str(result.inserted_id)
     return blog
   
   async def get_all(

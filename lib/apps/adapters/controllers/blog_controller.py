@@ -15,6 +15,7 @@ router = APIRouter(
 
 def to_reponse(blog) -> dict:
   return {
+    "id": str(blog.id) if blog.id is not None else "",
     "slug": blog.slug,
     "title": blog.title,
     "excerpt": blog.excerpt,
@@ -27,7 +28,8 @@ def to_reponse(blog) -> dict:
     },
     "featured": blog.featured,
     "tags": blog.tags,
-    "content": blog.content
+    "content": blog.content,
+    "imageUrl": blog.image_url,
   }
   
 # CREATE BLOG
